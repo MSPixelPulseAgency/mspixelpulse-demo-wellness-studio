@@ -232,6 +232,16 @@ export function Footer() {
         <span>
           Fictional services · Illustrative CAD prices · Stock photography
         </span>
+        <span>
+          Concept website by{" "}
+          <a style={{ color: "inherit", textDecoration: "underline" }} href="https://mspixelpulse.com/projects/ms-pixelpulse-wellness-studio">
+            MSPixelPulse
+          </a>{" "}
+          ·{" "}
+          <a style={{ color: "inherit", textDecoration: "underline" }} href="https://mspixelpulse.com/free-website-demo?industry=wellness&utm_source=demo&utm_medium=referral&utm_campaign=wellness-demo">
+            Request a free website demo
+          </a>
+        </span>
       </div>
     </footer>
   );
