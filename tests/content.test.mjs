@@ -50,34 +50,15 @@ test("treatment identities, CAD illustration data and photo references remain va
     );
   }
 });
-test("the sitemap retains all existing treatment and main page URLs", () => {
-  const xml = fs.readFileSync(
-    new URL("../public/sitemap.xml", import.meta.url),
-    "utf8",
-  );
-  const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
-    (m) => new URL(m[1]),
-  );
-  for (const p of [
-    "",
-    "/services",
-    "/about",
-    "/experience",
-    "/gallery",
-    "/booking",
-    "/contact",
-    "/faq",
-    ...treatments.map((t) => `/services/${t.id}`),
-  ]) {
-    assert.ok(
-      locations.some(
-        (url) =>
-          url.origin === "https://wellness.mspixelpulse.com" &&
-          url.pathname === (p || "/"),
-      ),
-      p || "/",
-    );
-  }
+test("the demo stays crawlable but is not indexed and publishes no sitemap", () => {
+  const read = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
+  assert.equal(fs.existsSync(new URL("../public/sitemap.xml", import.meta.url)), false);
+  const robots = read("../public/robots.txt");
+  assert.match(robots, /^Allow: \/$/m);
+  assert.doesNotMatch(robots, /Disallow: \/|Sitemap:/);
+  assert.match(read("../index.html"), /<meta name="robots" content="noindex, follow" \/>/);
+  const everyRoute = JSON.parse(read("../vercel.json")).headers.find((h) => h.source === "/(.*)");
+  assert.ok(everyRoute.headers.some((h) => h.key === "X-Robots-Tag" && h.value === "noindex, follow"));
 });
 test("gallery entries have distinct identified media and meaningful accessible descriptions", () => {
   assert.equal(new Set(gallery.map((g) => g.image)).size, gallery.length);

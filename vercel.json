@@ -1,4 +1,17 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mspixelpulse-demo-wellness-studio.vercel.app"
+        }
+      ],
+      "destination": "https://wellness.mspixelpulse.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|assets/|videos/|images/|fonts/|favicon.svg|robots.txt|sitemap.xml).*)",
@@ -9,6 +22,10 @@
     {
       "source": "/(.*)",
       "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        },
         {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
