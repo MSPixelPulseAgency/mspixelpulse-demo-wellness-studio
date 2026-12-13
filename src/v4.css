@@ -1104,3 +1104,14 @@ html[data-motion="paused"] .hero-orbit::before {
     background: #fff9;
   }
 }
+
+/* Phase 3 QA: 24px tap height for the footer credit links and the agency email link. */
+.footer-bottom a {
+  display: inline-block;
+  padding-block: 3px;
+}
+.contact-info-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
